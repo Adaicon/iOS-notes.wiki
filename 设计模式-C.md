@@ -369,6 +369,7 @@ int main()
 
 在concreteComponent和Decorator之间定义了一个接口Component，ConcreteComponent是被装饰的对象，Decorator 是装饰窗，装饰模式的价值在于：
 装饰并不影响被装饰者本身的核心功能。在一个继承的体系中，子类通常是互斥的，比如一辆车，品牌只能是奥迪、宝马、奔驰中的一种，但当你像要给汽车喷漆时，并不关注它是一辆什么牌子的车，也就是说有多个ConcreteComponent 存在时，想要为每个类都加一个同样的功能，就需要写多个子类了。而装饰者通过Component这个接口，在不影响各个ConcreteComponent的情况下，添加了它特有的装饰效果，具有非常好的通用性。
+```
 #include<iostream>
 #include<string>
 using namespace std;
@@ -420,6 +421,7 @@ int main()
     c2.putName();本身能干的事
     d.Operation();//装饰的结果
 }
+```
 
 这里对于客户端（main）是看不到Component和Decorator 的，在D中定义了protected访问方式的C类对象，用C的子类c2去作为一个C类初始化它，然后可以用Component类中的OperatIon,setComponet这个函数不可少，又用一个D的子类作为D的对象。
 
@@ -433,7 +435,7 @@ int main()
 4、智能指引 指当调用真实的对象时，代理处理另一些事
 代理模式其实就是在访问对象时引入一定程度的间接性，代理就是真实对象的代表
 
-
+```
 #include<iostream>
 #include<string>
 using namespace std;
@@ -467,7 +469,7 @@ int main()
     Proxy proxy=Proxy();
     proxy.Request();
 }
-
+```
 
 其实是这样，真实实体自己不能露面，要代理去帮他完成他的工作，怎么弄呢？直接把代理做成他的子类？他们之间不想有这么明显的关系，所以只能弄一个接口，那代理怎么干活呢？它在自己身体里绑定一个引用，指向真实对象，用真实对象的函数去执行，像一个障眼法/
 
@@ -478,6 +480,7 @@ int main()
 工厂方法模式：定义一个用于创建对象的接口，让子类决定实例化哪一个类。工厂方法使一个类的实例化延迟到其子类
 
 上面的类图画的不好理解，其实ConcreteProduct 可以有多个，而ConcreteCreator也可以有多个，不过都是C生产P就行。
+```
 #include<iostream>
 using namespace std;
 class Product
@@ -522,7 +525,7 @@ int main()
     Product *p=c->FactoryMethod();
     p->produce();
 }
-
+```
 # 第九章 原型模式
 
 
@@ -530,6 +533,7 @@ int main()
 实现的问题：复制简历
 如果说同一个人的同一份简历需要三份，那用简历类初始化的话需要实例化三个对象。
 而原型模式其实就是从一个对象再创建另一个可定制的对象，而且不需知道任何创建的细节。
+```
 #include<iostream>
 #include<string>
 #include<stdexcept>
@@ -562,11 +566,12 @@ int main()
   c1->getage();
     return 0;
 }
-
+```
 深复制和浅复制
 现在，可以发现克隆中复制的都是值类型的，则对该字段进行逐位复制，如果字段是引用类型，则会复制引用不复制引用的对象。也就是说若你的简历对象中有对象引用，则引用的对象是不会被克隆过来的。
 举个栗子：
 现在，简历类中有一个“设置工作经历”的方法，在现实设计中，一般会再有一个“工作经历”的类，它包括“时间区间”和“公司名称”等属性，“简历”类直接调用这个对象即可。
+```
 #include<iostream>
 #include<string>
 #include<stdexcept>
@@ -620,7 +625,7 @@ int main()
   b1->getwork();
     return 0;
 }
-
+```
 结果如图
 
 
@@ -629,6 +634,7 @@ int main()
 但是现实中，我们是需要深复制的，那如果对象引用嵌套了多层，就会比较复杂了。
 那怎么办？
 一句话：让工作经历继承接口Prototype
+```
 #include<iostream>
 #include<string>
 #include<stdexcept>
@@ -688,7 +694,7 @@ int main()
   b1->getwork();
     return 0;
 }
-
+```
 
 结果：
 
@@ -701,6 +707,7 @@ AbstractClass 是抽象模板，定义了算法的骨架，算法的逻辑组成
 这个模式的例子是客观题，因为给每个人的都一样，而且答案也唯一，所以最大限度地限制了答题者的自我发挥。抄题这个事可能会抄错，这样题都不一样，
 其实啰嗦半天，就是继承这个特性的好处。当我们要完成在某些步骤一致的一系列过程时，我们把共同步骤上升到父类，把不同的放到子类里
 ConcreteClass 可以有多个
+```
 #include<iostream>
 #include<string>
 #include<stdexcept>
@@ -751,7 +758,7 @@ int main()
   a->TemplateMethod();
     return 0;
 }
-
+```
 
 
 结果：
