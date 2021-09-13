@@ -148,6 +148,62 @@ oddDigits.symmetricDifference(singleDigitPrimeNumbers).sorted()
 
 
 ## 3、字符串和字符
+let singleLineString = "These are the same."
+//多行 \续行符
+let softWrappedQuotation = """
+The White Rabbit put on his spectacles.  "Where shall I begin, \
+please your Majesty?" he asked.
+
+"Begin at the beginning," the King said gravely, "and go on \
+till you come to the end; then stop."
+"""
+print(softWrappedQuotation)
+//看图
+
+// 转义符的使用
+let threeDoubleQuotes = """
+Escaping the first quote \"""
+Escaping all three quotes \"\"\"
+"""
+print(threeDoubleQuotes)
+//换行
+let badStart = """
+one
+two
+"""
+let end = """
+three
+"""
+print(badStart + end)
+// 打印两行:
+// one
+// twothree
+
+let goodStart = """
+one
+two
+
+"""
+print(goodStart + end)
+// 打印三行:
+// one
+// two
+// three
+
+
+var emptyString = ""               // 空字符串字面量
+var anotherEmptyString = String()  // 初始化方法
+let catCharacters: [Character] = ["C", "a", "t", "!", "🐱"]
+let catString = String(catCharacters) //用字符来初始化
+
+emptyString += " and carriage"
+if emptyString.isEmpty {
+    print("")
+} else {
+    print(emptyString.count)
+}
+emptyString.append("#")
+//结构体、字符串、枚举都是值类型
 
 
 ##  4、基本运算符
