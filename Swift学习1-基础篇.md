@@ -1,6 +1,7 @@
 import UIKit
 
-/*
+下面是一段OC的代码，如果要用Swift实现它，需要学习一些基础语法
+```
  NSUInteger wordSum = 0;
  NSUInteger scoreSum = 0;
  for (int i = 0; i < self.readResult.count; i++) {
@@ -13,9 +14,9 @@ import UIKit
          }
      }
  }
-*/
-
-// 1、变量和常量
+```
+##  1、变量和常量
+```
 //变量 var
 var maxCacheSize = 100  //声明的时候赋值自动推断出类型
 var typeAnnotation:String // 声明的时候不赋值，需要给一个类型注释。但如果你还要错误赋值...
@@ -29,7 +30,9 @@ var meaningOfLife = 42 //Int 而不是 浮点型
 var pi = 3.14159 // Double 而不是 Float
 var anotherPi = 3 + 0.14159 //Double
 var max = Int8.max //+ 1
+```
 
+```
 //常量 let 一旦设定值后就不能再改变
 
 let decimalInteger = 17
@@ -45,6 +48,9 @@ let oneMillion = 1_000_000
 let justOverOneMillion = 1_000_000.000_000_1
 
 let _ = "匿名"
+```
+
+```
 //类型：
 var a:Int = 1
 var b:Double = 1.0
@@ -59,28 +65,32 @@ var cc:Bool
 var dd:Float
 var ee:String
 var ff:Character
+```
+
+```
 //元组
 
 //可选类型
 //用处是处理值缺失，OC可以用nil表示缺少一个合法的对象，但是对于其他类型比如枚举、结构体是没有一个特定的值表示缺失，只能约定一个特殊值标记需要特殊处理之类的，但在Swift中用这个可选类型可处理任何类型的值缺失。
 // 枚举
 
-// 2、数组及集合类型 Array/Set/Dictionary
+```
+##  2、数组及集合类型 Array/Set/Dictionary
 
 
 
 
 
-// 3、字符串和字符
+## 3、字符串和字符
 
 
-// 4、基本运算符
+##  4、基本运算符
 
 
 
-
-// 5、控制流
-//5.1 for in 方式遍历数组和字典
+## 5、控制流
+### 5.1 for in 方式遍历数组和字典
+```
 let names = ["Anna", "Alex", "Brian", "Jack"]
 for name in names {
     print("Hello, \(name)!")
@@ -97,7 +107,9 @@ for _ in 1...power {
     answer *= base
 }
 print("\(base) to the power of \(power) is \(answer)")
-//5.2 while 循环
+```
+### 5.2 while 循环
+```
 var condition:Bool = false
 while condition {
     //statements
@@ -105,7 +117,9 @@ while condition {
 repeat {
     //statements
 } while condition
-//5.3 if
+```
+### 5.3 if
+```
 var temperatureInFahrenheit = 40
 if temperatureInFahrenheit <= 32 {
     print("It's very cold. Consider wearing a scarf.")
@@ -118,14 +132,17 @@ if #available(iOS 10, macOS 10.12, *) {
 } else {
     // 使用先前版本的 iOS 和 macOS 的 API
 }
-
-//5.4 guard
+```
+### 5.4 guard
+```
 func greet(person: [String: String]) {
     guard "name" != nil else {
         return
     }
 }
-//5.5 switch (有隐式的break)
+```
+### 5.5 switch (有隐式的break)
+```
 let someCharacter: String = "cde"
 switch someCharacter {
 //case "dd":
@@ -139,7 +156,9 @@ case "b"..<"z":
 default:
     print("Some other character")
 }
+```
 
+```
 let somePoint = (1, 1)
 switch somePoint {
 case (0, 0):
@@ -153,7 +172,8 @@ case (-2...2, -2...2):
 default:
     print("\(somePoint) is outside of the box")
 }
-
+```
+```
 let anotherPoint = (2, 0)
 switch anotherPoint {
 case (let x, 0):
@@ -165,7 +185,8 @@ case let (x, y):
 }
 // 输出“on the x-axis with an x value of 2”
 // 分支完备，连默认分支都不需要了
-
+```
+```
 let yetAnotherPoint = (1, -1)
 switch yetAnotherPoint {
 case let (x, y) where x == y:
@@ -176,8 +197,9 @@ case let (x, y):
     print("(\(x), \(y)) is just some arbitrary point")
 }
 // 输出“(1, -1) is on the line x == -y”
-
-//语句带标签
+```
+### 语句带标签
+```
 //label name: while condition {
 //    statements
 //}
@@ -190,8 +212,10 @@ case let (x, y):
 //if i {
 //    // 这个例子不会通过编译，会报错
 //}
+```
 
-// 6、函数
+## // 6、函数
+```
 func funcName(param1:String) -> Int {
     return param1.count;
 }
@@ -238,6 +262,7 @@ print(greet(person: "Bill", from: "Cupertino"))//如果一个参数有一个标�
 func someFunction(_ firstParameterName: Int, secondParameterName: Int) {
 }
 someFunction(1, secondParameterName: 2)
+
 //变型7：设置默认参数值，有默认值的放后面
 //变型8：可变参数：零个或多个值
 func arithmeticMean(_ numbers: Double...) -> Double {
@@ -260,6 +285,7 @@ func swapTwoInts(_ a: inout Int, _ b: inout Int) {
 var someInt = 3
 var anotherInt = 107
 swapTwoInts(&someInt, &anotherInt)
+
 //函数指针
 // 参数类型+返回值类型 定义了一种函数类型，可以做变量和常量、可以作为参数类型、返回类型
 func stepForward(_ input: Int) -> Int {
@@ -271,11 +297,13 @@ func stepBackward(_ input: Int) -> Int {
 func chooseStepFunction(backward: Bool) -> (Int) -> Int {
     return backward ? stepBackward : stepForward
 }
+
 //嵌套函数 可以把函数定义在另一个函数体中。
 func chooseStepFunction2(backward: Bool) -> (Int) -> Int {
     func stepForward(input: Int) -> Int { return input + 1 }
     func stepBackward(input: Int) -> Int { return input - 1 }
     return backward ? stepBackward : stepForward
 }
-// 闭包
+```
+## 7、闭包
 
