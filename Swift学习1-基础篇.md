@@ -148,6 +148,7 @@ oddDigits.symmetricDifference(singleDigitPrimeNumbers).sorted()
 
 
 ## 3、字符串和字符
+```
 let singleLineString = "These are the same."
 //多行 \续行符
 let softWrappedQuotation = """
@@ -158,14 +159,22 @@ please your Majesty?" he asked.
 till you come to the end; then stop."
 """
 print(softWrappedQuotation)
+```
+
 //看图
 
+![](https://github.com/Adaicon/iOS-notes/blob/6f893d04cd974651a91eb55fb786581d30474240/multilineStringWhitespace_2x.png)
+
+```
 // 转义符的使用
 let threeDoubleQuotes = """
 Escaping the first quote \"""
 Escaping all three quotes \"\"\"
 """
 print(threeDoubleQuotes)
+```
+
+```
 //换行
 let badStart = """
 one
@@ -189,13 +198,16 @@ print(goodStart + end)
 // one
 // two
 // three
+```
 
-
+```
 var emptyString = ""               // 空字符串字面量
 var anotherEmptyString = String()  // 初始化方法
 let catCharacters: [Character] = ["C", "a", "t", "!", "🐱"]
 let catString = String(catCharacters) //用字符来初始化
+```
 
+```
 emptyString += " and carriage"
 if emptyString.isEmpty {
     print("")
@@ -203,7 +215,8 @@ if emptyString.isEmpty {
     print(emptyString.count)
 }
 emptyString.append("#")
-//结构体、字符串、枚举都是值类型
+```
+注意：结构体、字符串、枚举都是值类型
 
 
 ##  4、基本运算符
