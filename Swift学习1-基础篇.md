@@ -76,6 +76,72 @@ var ff:Character
 
 ```
 ##  2、数组及集合类型 Array/Set/Dictionary
+// 不需要修改时常量化，需要它们可变时变量化
+### 2.1数组
+```
+var someInts: [Int] = []
+var someDoubles = Array<Double>()
+var twoDArray = Array<Array<Int>>()
+var anotherTwoDArray:[[Int]] = []
+var threeDoubles = Array(repeating: 0.0, count: 3)
+var anotherThreeDoubles = Array(repeating: 2.5, count: 3)
+var sixDoubles = threeDoubles + anotherThreeDoubles
+var shoppingList = ["Eggs", "Milk"]
+//访问和修改数组
+someInts.append(3)
+if shoppingList.isEmpty {
+    print("The shopping list is empty.")
+} else {
+    print("the count is \(shoppingList.count)")
+}
+sixDoubles += anotherThreeDoubles
+var firstItem = shoppingList[0]
+shoppingList.insert("Maple Syrup", at: 0)
+shoppingList[1...2] = ["Bananas", "Apples"]
+let mapleSyrup = shoppingList.remove(at: 0)
+print(shoppingList)
+for (index, value) in shoppingList.enumerated() {
+    print("Item \(String(index + 1)): \(value)")
+}
+let sortResults = sixDoubles.sorted()
+```
+### 2.2集合
+```
+var letters = Set<Character>()
+var favoriteGenres: Set<String> = ["Rock", "Classical", "Hip hop"]
+var favoriteGenres2: Set = ["Rock", "Classical", "Hip hop"]
+//访问和修改
+letters.insert("a")
+letters = []// letters 现在是一个空的 Set，但是它依然是 Set<Character> 类型
+// count、isEmpty、insert、remove和数组一样
+if favoriteGenres.contains("Rock") {
+    print("I get up on the good foot.")
+}
+for genre in favoriteGenres.sorted() {
+    print("\(genre)")
+}
+//Swift 的 Set 类型没有确定的顺序，为了按照特定顺序来遍历一个集合中的值可以使用 sorted() 方法，它将返回一个有序数组，这个数组的元素排列顺序由操作符 < 对元素进行比较的结果来确定。
+let oddDigits: Set = [1, 3, 5, 7, 9]
+let evenDigits: Set = [0, 2, 4, 6, 8]
+let singleDigitPrimeNumbers: Set = [2, 3, 5, 7]
+
+oddDigits.union(evenDigits).sorted()
+// [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] 并
+oddDigits.intersection(evenDigits).sorted()
+// [] //交
+oddDigits.subtracting(singleDigitPrimeNumbers).sorted()
+// [1, 9] // 差
+oddDigits.symmetricDifference(singleDigitPrimeNumbers).sorted()
+// [1, 2, 9]//对称差
+/*
+ 使用“是否相等”运算符（==）来判断两个集合包含的值是否全部相同。
+ 使用 isSubset(of:) 方法来判断一个集合中的所有值是否也被包含在另外一个集合中。
+ 使用 isSuperset(of:) 方法来判断一个集合是否包含另一个集合中所有的值。
+ 使用 isStrictSubset(of:) 或者 isStrictSuperset(of:) 方法来判断一个集合是否是另外一个集合的子集合或者父集合并且两个集合并不相等。
+ 使用 isDisjoint(with:) 方法来判断两个集合是否不含有相同的值（是否没有交集）。
+*/
+```
+### 2.3字典
 
 
 
