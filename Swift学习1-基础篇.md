@@ -529,7 +529,7 @@ let newString = String(beginning)
 
 ```
 图：
-
+![](https://github.com/Adaicon/iOS-notes/blob/develop/fffb8bb7-936a-42a0-a261-68b64b4980d2.png)
 
 字符串比较
 == 和 !=
