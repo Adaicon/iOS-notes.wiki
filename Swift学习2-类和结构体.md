@@ -1,0 +1,77 @@
+Swift的类和结构体都可以定义属性和方法，而且不需要像OC 那样自己创建一个.h 文件来定义对外的接口，它只有一个单一的文件，直接定义类和结构体就会自动生成外部接口。
+类比结构体多的附加功能：
+* 类允许继承
+* 多态
+* 有析构器释放资源
+* 引用计数
+* 类是引用类型，结构体是值类型
+
+那么在类和结构体之间做选择，就是看如果需要用到以上几点的话用类，否则还是用结构体节省资源。
+
+1、定义
+```
+命名类名和结构体名首字母大写，和属性的首字母小写区分。
+struct SomeStructure {
+    // 在这里定义结构体
+}
+class SomeClass {
+    // 在这里定义类
+}
+
+举个例子：
+struct Resolution {
+    var width = 0
+    var height = 0
+}
+class VideoMode {
+    var resolution = Resolution()
+    var interlaced = false
+    var frameRate = 0.0
+    var name: String?
+}
+
+类中可以包含结构体
+```
+2、实例
+
+关键词：构造器、默认值
+
+```
+都是用构造器语法来创建实例，这样创建的结构体实例，属性会被初始化默认值
+let someResolution = Resolution()
+let someVideoMode = VideoMode()
+
+对于这个结构体，又一个自动生成的成员逐一构造器：
+let vga = Resolution(width: 640, height: 480)
+类是没有这样默认的逐一构造器的。
+
+类是引用类型，所以需要判断两个常量或变量是否引用同一个类实例可以用：
+===
+！==
+
+if tenEighty === alsoTenEighty {
+    print("tenEighty and alsoTenEighty refer to the same VideoMode instance.")
+}
+```
+
+3、属性
+
+关键词：存储属性、计算属性、属性观察器、懒加载
+
+```
+属性访问：
+print("The width of someResolution is \(someResolution.width)")
+print("The width of someVideoMode is \(someVideoMode.resolution.width)")
+someVideoMode.resolution.width = 1280
+
+属性分为存储属性和计算属性，计算属性可以用于类、结构体、枚举，而存储属性只能用于类和结构体
+
+
+
+
+
+```
+
+
+
+
