@@ -58,7 +58,6 @@ if tenEighty === alsoTenEighty {
 
 关键词：存储属性、计算属性、属性观察器、懒加载
 
-```
 属性访问：
 print("The width of someResolution is \(someResolution.width)")
 print("The width of someVideoMode is \(someVideoMode.resolution.width)")
@@ -66,12 +65,52 @@ someVideoMode.resolution.width = 1280
 
 属性分为存储属性和计算属性，计算属性可以用于类、结构体、枚举，而存储属性只能用于类和结构体
 
+存储属性是存储在类或结构体实例中的变量或常量，可以理解为这个示例的一部分，最常做的就是标记位，简单地给它赋值、读取它的值
+延时加载存储属性： 就是常说的懒加载，作用就是在调用属性的时候才会去初始化这个属性，常用在耗时的属性上，比如UIView 的初始化
+计算属性是在每次调用的时候重新计算值的属性，它通常会有setter 和 getter 方法，
+```
+var center: Point {
+        get {
+            let centerX = origin.x + (size.width / 2)
+            let centerY = origin.y + (size.height / 2)
+            return Point(x: centerX, y: centerY)
+        }
+        set(newCenter) {
+            origin.x = newCenter.x - (size.width / 2)
+            origin.y = newCenter.y - (size.height / 2)
+        }
+}
+```
+可以简写为： (newValue 是默认的命名)
+```
+var center: Point {
+        get {
+            Point(x: origin.x + (size.width / 2),
+                  y: origin.y + (size.height / 2))
+        }
+        set {
+            origin.x = newValue.x - (size.width / 2)
+            origin.y = newValue.y - (size.height / 2)
+        }
+}
+```
+只读计算属性： 就是只有getter 方法的计算属性
 
-
-
+属性观察器： 每次设置属性的值的时候都会调用两个方法： willSet 和 didSet ， 分别在设置前和设置后调用，这为我们在设置前和设置后的两个时机提供了入口做一些事情。
+```
+var totalSteps: Int = 0 {
+        willSet(newTotalSteps) {
+            print("将 totalSteps 的值设置为 \(newTotalSteps)")
+        }
+        didSet {
+            if totalSteps > oldValue  {
+                print("增加了 \(totalSteps - oldValue) 步")
+            }
+        }
+    }
 
 ```
-
+属性包装器：
 
 
 
