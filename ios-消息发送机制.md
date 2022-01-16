@@ -33,6 +33,11 @@ tip: 类对象和元类对象中都有方法缓存列表和方法列表，方法
 之后将这个动态方法解析阶段标记为已经执行过的状态。最后重新回到第一阶段的消息发送阶段
 
 ### 第三步： 消息转发
-
+消息转发就是替换执行者self, 看其他哪个类可以执行这个同名的方法
+```
+class = forwardingTargetForSelector: != nil -> obj_msgSend(class , function) // class 执行function方法
+class = methodSignatureForSelector: != nil - > forwardInvocation: // 直接执行这个方法里的逻辑
+```
+如果这两步都失败就是真的失败了
 
 
