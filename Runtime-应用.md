@@ -22,3 +22,34 @@ typedef struct category_t {
     struct property_list_t *instanceProperties; // 分类的属性
 } category_t;
 ```
+### 1.3 使用场景
+* 可以把类的实现分开在几个不同的文件里面。这样做有几个显而易见的好处，a)可以减少单个文件的体积 b)可以把不同的功能组织到不同的category里 c)可以由多个开发者共同完成一个类 d)可以按需加载想要的category 等等。
+* 声明私有方法
+* 模拟多继承
+* 把framework的私有方法公开
+
+### 1.4 runtime的应用—— 关联对象
+
+我们知道在category里面是无法为category添加实例变量的。但是我们很多时候需要在category中添加和对象关联的值，这个时候可以求助关联对象来实现。
+```
+@implementation MyClass (Category1)
+
+@property(nonatomic,copy) NSString *name;
+
+- (void)setName:(NSString *)name
+{
+    objc_setAssociatedObject(self,"name",name,OBJC_ASSOCIATION_COPY);
+}
+
+- (NSString*)name
+{
+    NSString *nameObject = objc_getAssociatedObject(self, "name");
+    return nameObject;
+}
+
+@end
+```
+所有的关联对象都由AssociationsManager管理,AssociationsManager里面是由一个静态AssociationsHashMap来存储所有的关联对象的。这相当于把所有对象的关联对象都存在一个全局map里面。而map的的key是这个对象的指针地址（任意两个不同对象的指针地址一定是不同的），而这个map的value又是另外一个AssociationsHashMap，里面保存了关联对象的kv对
+
+
+
