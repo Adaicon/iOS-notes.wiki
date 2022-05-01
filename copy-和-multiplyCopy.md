@@ -32,3 +32,5 @@ _array_ = _temp_
 * 组合8: NSArray(strong) = NSMultable. 是浅拷贝，得到的是不可变数组NSArray
 * 组合9: NSMultable = NSMultable.multableCopy 是深拷贝，得到的是可变数组NSMultable
 * 组合10: NSMultable = NSArray.multableCopy 是深拷贝，得到的是可变数组NSMultable
+
+实际上，只有赋值的是不可变的NSMultable类型，接受赋值的也是不可变类型，才有希望最后得到不可变类型，这种情况的例外就是当用copy 修饰的时候
