@@ -45,3 +45,73 @@ equal spacing: 等间距排列，会先根据子view的intrinsicContentSize撑�
 
 equal centering: 在布局方向上居中的 subviews等间距排列。这种是使 arrangedSubview的中心点之间的距离相等，这样每两个 arrangedSubview之间的spacing就有可能不是相等的，但是这个spacing仍然是大于等于 StackView设置的spacing的，不会是小于。这个类型布局仍然是如果 StackView有多余的空间会均分给 arrangedSubviews之间的spacing，如果空间不够那就按照 CompressionResistance的优先级压缩arrangedSubview。
 ```
+
+## 二、使用实操
+
+```
+初始化时可以设置arragedSubview,也可以后面加
+public convenience init(arrangedSubviews views: [UIView])
+open func addArrangedSubview(_ view: UIView)
+open func insertArrangedSubview(_ view: UIView, at stackIndex: Int)
+
+移除
+open func removeArrangedSubview(_ view: UIView)
+
+设置属性
+open var axis: NSLayoutConstraint.Axis**
+
+    
+    /* The layout of the arrangedSubviews along the axis
+     */
+open var distribution: UIStackView.Distribution**
+
+    
+    /* The layout of the arrangedSubviews transverse to the axis;
+     e.g., leading/trailing edges in a vertical stack
+     */
+open var alignment: UIStackView.Alignment**
+
+    
+    /* Spacing between adjacent edges of arrangedSubviews.
+     Used as a strict spacing for the Fill distributions, and
+     as a minimum spacing for the EqualCentering and EqualSpacing
+     distributions. Use negative values to allow overlap.
+     
+     On iOS 11.0 or later, use UIStackViewSpacingUseSystem (Swift: UIStackView.spacingUseSystem) 
+     to get a system standard spacing value. Setting spacing to UIStackViewSpacingUseDefault 
+     (Swift: UIStackView.spacingUseDefault) will result in a spacing of 0.
+     
+     System spacing between views depends on the views involved, and may vary across the 
+     stack view.
+     
+     In vertical stack views with baselineRelativeArrangement == YES, the spacing between 
+     text-containing views (such as UILabels) will depend on the fonts involved.
+     */
+open var spacing: CGFloat**
+    /* Set and get custom spacing after a view. 
+     
+     This custom spacing takes precedence over any other value that might otherwise be used 
+     for the space following the arranged subview.
+     
+     Defaults to UIStackViewSpacingUseDefault (Swift: UIStackView.spacingUseDefault), where 
+     resolved value will match the spacing property.
+     
+     You may also set the custom spacing to UIStackViewSpacingUseSystem (Swift: UIStackView.spacingUseSystem),
+     where the resolved value will match the system-defined value for the space to the neighboring view, 
+     independent of the spacing property.
+     
+     Maintained when the arranged subview changes position in the stack view, but not after it
+     is removed from the arrangedSubviews list.
+     
+     Ignored if arrangedSubview is not actually an arranged subview.
+     */
+    @available(iOS 11.0, *)
+open func setCustomSpacing(_ spacing: CGFloat, after arrangedSubview: UIView)**
+
+```
+注意：
+1、要移除stackView中的subview，需要调用removeArrangedSubview:和removeFromSuperview。移除arrangedSubview只是确保Stack View不再管理其约束，而非从视图层次结构中删除，理解这一点非常重要，而调用removeFromSuperview才是真正的去除。
+
+2、属性subViews和arrangedSubvies属性的不同。如果想为stackView添加子视图，应该调用addArrangedSubview:或insertArrangedSubview:atIndex:，arrangedSubviews数组是subviews属性的子集等方法
+
+3、stackView会根据视图被添加、去除、插入到arrangedSubviews来动态更新布局，或者设置被管理视图的isHidden属性来控制布局，也可以更新布局方向（axis），这一点非常有用，能够很好的动态适配内容进行显示。
