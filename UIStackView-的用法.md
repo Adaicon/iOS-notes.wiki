@@ -58,6 +58,9 @@ open func insertArrangedSubview(_ view: UIView, at stackIndex: Int)
 open func removeArrangedSubview(_ view: UIView)
 
 设置属性
+ /* A stack with a horizontal axis is a row of arrangedSubviews,
+    and a stack with a vertical axis is a column of arrangedSubviews.
+     */
 open var axis: NSLayoutConstraint.Axis**
 
     
