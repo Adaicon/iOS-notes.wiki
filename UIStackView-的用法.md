@@ -21,3 +21,12 @@ bottom
 first Baseline: 按照第一个子视图中文字的第一行对齐
 last Baseline:按照最后一个子视图中文字的最后一行对齐
 ```
+* distribution 定义分布形式
+```
+fill: 表示要填满stackView.为了实现这个目标，会扩大其中一个view来填充额外的区域，该view有着最低的水平内容紧靠优先级（lowest horizontal content hugging priority），如果所有的view的优先级相等，那么会扩大第一个view.
+如果设置了spacing，那么这些 arrangedSubviews 之间的间距就是spacing。如果减去所有的spacing，所有的arrangedSubview的固有尺寸(intrinsicContentSize)不能填满或者超出stackView的尺寸，那还是会按照Hugging或者 CompressionResistance的优先级来拉伸或压缩一些 arrangedSubview。如果出现优先级相同的情况，就按排列顺序来拉伸或压缩。
+fill equally: 
+fill proportionally
+equal spacing
+equal centering
+```
