@@ -1,0 +1,3 @@
+我们在布局的时候除了想到frame、自动布局外，还有一个重要的StackView，iOS9开始引入了UIStackView。它提供了高效的接口用于布局一行或一列。
+使用时我们只需定义好UIStackView的位置,大小如果没有设置可以由内部views 撑开。
+三个重要的属性aliment、spacing、distribution
