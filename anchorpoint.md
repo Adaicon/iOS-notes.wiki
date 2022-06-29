@@ -53,3 +53,6 @@ CALayer也有类似的属性，分别为frame、bounds、position、anchorPoint:
 ![](https://github.com/Adaicon/iOS-notes/blob/develop/1925101-ce637e5ee253544d.jpg)
 
 左边的图是默认情况，anchorpoint在中心，view的frame 是（10，10，40，50），bounds是（0，0，40，50），从左边到右边的操作是设置anchorpoint = CGPoint(0,0)。这个操作后，view layer的相对于父layer 的那个点是不会变的，即position 是不会变的。但是这个点对于新frame 的view 坐标是（0，0）
+
+position.x = frame.origin.x + anchorPoint.x * bounds.size.width；  
+position.y = frame.origin.y + anchorPoint.y * bounds.size.height； 
