@@ -56,3 +56,14 @@ CALayer也有类似的属性，分别为frame、bounds、position、anchorPoint:
 
 position.x = frame.origin.x + anchorPoint.x * bounds.size.width；  
 position.y = frame.origin.y + anchorPoint.y * bounds.size.height； 
+
+所以，修改anchorPoint或position互不影响，受影响的只有frame。
+
+在实际情况中，可能还有这样一种需求，我需要修改anchorPoint而不想移动layer，在修改anchorPoint后再重新设置一遍frame就可以达到目的，这时position就会自动进行相应的改变。
+```
+- (void) setAnchorPoint:(CGPoint)anchorpoint forView:(UIView *)view{
+  CGRect oldFrame = view.frame;
+  view.layer.anchorPoint = anchorpoint;
+  view.frame = oldFrame;
+}
+```
