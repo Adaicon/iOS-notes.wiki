@@ -49,3 +49,4 @@ CALayer也有类似的属性，分别为frame、bounds、position、anchorPoint:
 
 那我们平常说的position 是什么呢？看官方注释中：一个layer 的position 是这个layer 的anchorpoint在layer 的superLayer的实际位置，举个例子：
 
+![](https://github.com/Adaicon/iOS-notes/blob/develop/1925101-ce637e5ee253544d.jpg)
