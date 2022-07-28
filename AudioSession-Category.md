@@ -1,12 +1,18 @@
-Audio Session 是什么
+# Audio Session 是什么
+
 官方上的解释是：An audio session acts as an intermediary between your app and the operating system — and, in turn, the underlying audio hardware.
 意思就是用来在系统的音频硬件和我们的APP 之间通信的中介。每一个APP 都通过它来和系统通信，通过配置AudioSession 的category 和 mode 等，实现以下功能：
+
 - 确定APP 将如何使用音频（录音还是播放、设置采样率、I/O缓冲时间、通道数等）
 - 为APP选择合适的输入输出设备（比如输入用的麦克风，输出是耳机、扬声器、airPlay）
 - 协调你的APP的音频播放和系统、其他APP行为（比如电话进来要打断、结束要恢复，按下静音时是否歌曲也要静音等,）
-获取Audio Session
+
+# 获取Audio Session
+
 当APP 启动时，会自动提供一个单例，可以用来配置音频并激活它：AVAudioSession.sharedInstance
-配置AudioSession
+
+# 配置AudioSession
+```
 audio session category 定义了一组音频行为。默认category 是AVAudioSessionCategorySoloAmbient
 @property(readonly) [AVAudioSessionCategory](https://developer.apple.com/documentation/avfaudio/avaudiosessioncategory?language=objc) category;
 
@@ -20,7 +26,7 @@ audio session category 定义了一组音频行为。默认category 是AVAudioSe
               error:([NSError](https://developer.apple.com/documentation/foundation/nserror?language=objc) * _Nullable *)outError;
               
 - (BOOL)setActive:(BOOL)active error:(NSError * _Nullable *)outError;
-
+```
 
 audio session 的category 有7种，它们可以控制：
 - Mixable: 正在播音频的APP.A,在开启APP.B(你的APP)的播放的时候，A不会被静音并暂停，你们一起播（强调的是B对A的影响）
@@ -28,7 +34,6 @@ audio session 的category 有7种，它们可以控制：
 - Support play: 可以播放
 - Silenced by screen lock and silent switch：拨到静音的时候如果在播放音频，播放会静音并暂停，锁屏时如果正在播放音频，播放会静音并被暂停
 
-标红的是来自网络贴，其他为Apple Document 确认的
 <meta charset="utf-8"><div data-page-id="doxcnRpDi19FK0QdtbC7TIt0tMf" data-docx-has-block-data="true"><div>
 
 category | 静音/锁屏时silenced | 是否mixable | record | play | 备注
