@@ -59,6 +59,7 @@ category 的方法列表会被拼接到原类的方法列表中，需要注意�
 ## 2、方法交换
 
 最近用到方法交换来hook AudioSession Category 的设置遇到一些问题：
+
 1、开始是新创建一个类，在这个自定义类中定义了系统方法setCategory: options的交换方法，然后在这个类初始化的时候调用了方法交换，但是这样验证了下，代码是走到交换后的方法了，但是实际并没有实现代码的逻辑：
 ```
 class EBLAudioSesssionHelper: NSObject {
@@ -108,3 +109,11 @@ class EBLAudioSesssionHelper: NSObject {
 
 ```
 
+如果改成扩展AudioSession 实现交换的方法，就可以了：
+```
+extension AVAudioSession {
+    @objc open func swizzlingSetCategoryOptions(_ category: AVAudioSession.Category, options: AVAudioSession.CategoryOptions) throws {
+        EBLAudioSesssionHelper.shared.setCategoryOptions(category, options: options)
+    }
+}
+```
