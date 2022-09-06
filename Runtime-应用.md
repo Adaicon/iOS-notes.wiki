@@ -115,3 +115,4 @@ extension AVAudioSession {
     }
 }
 ```
+2、AVAudioSession.sharedInstance().setAllowHapticsAndSystemSoundsDuringRecording(true) 底层会执行setCategory：方法，当hook 这个方法的时候，会hook到执行了AVAudioSessionCategorySystemSoundsAndHaptics，但看category 的类型并不包含这个类型，所以如果这么hook 了，就会导致这个方法不生效，即没有震动的效果。
