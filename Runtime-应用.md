@@ -62,12 +62,12 @@ category 的方法列表会被拼接到原类的方法列表中，需要注意�
 
 1、开始是新创建一个类，在这个自定义类中定义了系统方法setCategory: options的交换方法，然后在这个类初始化的时候调用了方法交换，但是这样验证了下，代码是走到交换后的方法了，但是实际并没有实现代码的逻辑：
 ```
-class EBLAudioSesssionHelper: NSObject {
+class AudioSesssionHelper: NSObject {
 
- public static let shared = EBLAudioSesssionHelper()
+ public static let shared = AudioSesssionHelper()
  private override init() {
         super.init()
-        EBLAudioSesssionHelper.swizzlingCategoryOptionsMethod()
+        AudioSesssionHelper.swizzlingCategoryOptionsMethod()
  }
 
  private static func swizzlingCategoryOptionsMethod() {
@@ -88,13 +88,12 @@ class EBLAudioSesssionHelper: NSObject {
  }
 
  @objc open func swizzlingSetCategoryOptions(_ category: AVAudioSession.Category, options: AVAudioSession.CategoryOptions) throws {
-   EBLAudioSesssionHelper.shared.setCategoryOptions(category, options: options)
+   AudioSesssionHelper.shared.setCategoryOptions(category, options: options)
  }
 
  fileprivate func setCategoryOptions(_ category: AVAudioSession.Category, options: AVAudioSession.CategoryOptions) {
         let currentCategory = AVAudioSession.sharedInstance().category
         let currentOptions = AVAudioSession.sharedInstance().categoryOptions
-        EBLTracker.devTrack(eventName: EBLAudioSesssionHelper.shared.log, params: ["message": "currentCategory:\(currentCategory), currentOptions:\(currentOptions)"])
         if currentCategory == .playAndRecord && category == .playback {
             return
         }
@@ -102,7 +101,6 @@ class EBLAudioSesssionHelper: NSObject {
             return
         }
         try? AVAudioSession.sharedInstance().swizzlingSetCategoryOptions(category, options: options)
-        EBLTracker.devTrack(eventName: EBLAudioSesssionHelper.shared.log, params: ["message": "change to category:\(category), options:\(options)"])
   }
 
 }
@@ -113,7 +111,7 @@ class EBLAudioSesssionHelper: NSObject {
 ```
 extension AVAudioSession {
     @objc open func swizzlingSetCategoryOptions(_ category: AVAudioSession.Category, options: AVAudioSession.CategoryOptions) throws {
-        EBLAudioSesssionHelper.shared.setCategoryOptions(category, options: options)
+        AudioSesssionHelper.shared.setCategoryOptions(category, options: options)
     }
 }
 ```
