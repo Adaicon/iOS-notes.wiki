@@ -60,7 +60,8 @@ category 的方法列表会被拼接到原类的方法列表中，需要注意�
 
 最近用到方法交换来hook AudioSession Category 的设置遇到一些问题：
 
-1、开始是新创建一个类，在这个自定义类中定义了系统方法setCategory: options的交换方法，然后在这个类初始化的时候调用了方法交换，但是这样验证了下，代码是走到交换后的方法了，但是实际并没有实现代码的逻辑：
+代码如下：
+
 ```
 class AudioSesssionHelper: NSObject {
 
@@ -115,4 +116,6 @@ extension AVAudioSession {
     }
 }
 ```
+1、开始是新创建一个类，在这个自定义类中定义了系统方法setCategory: options的交换方法，然后在这个类初始化的时候调用了方法交换，但是这样验证了下，代码是走到交换后的方法了，但是实际并没有实现代码的逻辑。
+
 2、AVAudioSession.sharedInstance().setAllowHapticsAndSystemSoundsDuringRecording(true) 底层会执行setCategory：方法，当hook 这个方法的时候，会hook到执行了AVAudioSessionCategorySystemSoundsAndHaptics，但看category 的类型并不包含这个类型，所以如果这么hook 了，就会导致这个方法不生效，即没有震动的效果。
