@@ -15,3 +15,12 @@ DispatchQueue.global().async {
 }
 
 ```
+
+如何停下timer呢
+这是在全局并行队列中起的timer，我在主线程中调用：
+```
+ timer?.invalidate()
+ timer = nil
+
+```
+timer 是可以正常停下来的。
