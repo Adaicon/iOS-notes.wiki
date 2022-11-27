@@ -23,7 +23,7 @@ DispatchQueue.global().async {
  timer = nil
 
 ```
-timer 是可以正常停下来的。
+timer 是可以正常停下来的。另外，据[线程安全](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Multithreading/ThreadSafetySummary/ThreadSafetySummary.html) NSTimer 是线程安全的
 或者就在当前位置停下：
 ```
 var num = 0
