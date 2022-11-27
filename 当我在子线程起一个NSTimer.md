@@ -42,3 +42,33 @@ DispatchQueue.global().async {
  print("start timer") // 当定时器结束后，会被打印出来。RunLoop 启动前内部必须要有至少一个 Timer/Observer/Source，一个都没有的话就停了
 
 ```
+事实证明，自定义并行队列的表现是一致的。
+
+如果换成是在自定义的串行队列中执行呢？
+```
+private let queue = DispatchQueue(label: "com.test")
+    @objc func startTimer() {
+        var num = 0
+        queue.async {
+            self.timer = Timer(timeInterval: 1, repeats: true, block: { _ in
+                print("timer is run at Thread: \(Thread.current)")
+                num += 1
+                if num > 9 {
+                    self.timer?.invalidate()
+                    self.timer = nil
+                }
+            })
+
+            RunLoop.current.add(self.timer ?? Timer(), forMode: .common)
+            RunLoop.current.run()
+            print("start timer")
+        }
+    }
+
+    @objc func endTimer() {
+        timer?.invalidate()
+        timer = nil
+    }
+
+
+```
