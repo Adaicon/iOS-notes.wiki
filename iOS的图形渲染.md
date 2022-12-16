@@ -39,4 +39,18 @@ do {
 __CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBERVER_CALLBACK_FUNCTION__(CFRunLoopExit); 
 ```
 
-Core Animation底层依赖OpenGL ES做GPU渲染，Core Craphics做CPU渲染。
+Core Animation底层依赖Core Craphics做CPU渲染，OpenGL ES做GPU渲染。
+CPU计算好显示内容提交到GPU,GPU渲染完成后将渲染结果放入帧缓冲区，随后视频控制器会按照VSync信号，逐行读取帧缓存区的数据，经过数模转换传递给显示器显示。
+CPU资源消耗：
+1、对象创建：分配内存、读取文件
+使用轻量的CALayer代替UIView、对象尽量复用。
+2、对象调整：View属性修改、视图层次调整、添加和移除视图
+3、对象销毁
+4、布局计算、自动布局
+5、文本计算、文本渲染
+6、图片解码
+7、图片绘制
+GPU资源消耗：
+1、纹理的渲染
+2、视图的混合
+3、图形的生成
