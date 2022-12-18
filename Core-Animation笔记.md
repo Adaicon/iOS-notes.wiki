@@ -17,3 +17,18 @@ Core Animation是一个复合引擎，它的职责就是尽可能快地组合屏
 # 2、寄宿图
 图层中包含的图
 
+## contents属性
+CALayer有个contents属性，是id类型的，但如果给它设置的不是CGImage,将是一个空白的图层，要想展示出图片来：
+```
+layer.contents = (__bridge id)image.CGImage;
+```
+## contentGravity
+CALayer与contentMode对应的属性叫做contentsGravity，但是它是一个NSString类型
+## contentsScale
+contentsScale属性定义了寄宿图的像素尺寸和视图大小的比例，默认情况下它是一个值为1.0的浮点数。放大会有“马赛克”感觉。
+## maskToBounds
+默认情况下，UIView仍然会绘制超过边界的内容或是子视图，在CALayer下也是这样的。UIView有一个叫做clipsToBounds的属性可以用来决定是否显示超出边界的内容，CALayer对应的属性叫做masksToBounds
+## contentsRect
+
+
+
