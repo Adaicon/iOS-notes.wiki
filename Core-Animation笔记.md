@@ -20,7 +20,7 @@ Core Animation是一个复合引擎，它的职责就是尽可能快地组合屏
 ## contents属性
 CALayer有个contents属性，是id类型的，但如果给它设置的不是CGImage,将是一个空白的图层，要想展示出图片来：
 ```
-layer.contents = (__bridge id)image.CGImage;
+.contents = (__bridge id)image.CGImage;
 ```
 ## contentGravity
 CALayer与contentMode对应的属性叫做contentsGravity，但是它是一个NSString类型
@@ -29,6 +29,6 @@ contentsScale属性定义了寄宿图的像素尺寸和视图大小的比例，�
 ## maskToBounds
 默认情况下，UIView仍然会绘制超过边界的内容或是子视图，在CALayer下也是这样的。UIView有一个叫做clipsToBounds的属性可以用来决定是否显示超出边界的内容，CALayer对应的属性叫做masksToBounds
 ## contentsRect
-
-
-
+设置显示图层框显示多大一个寄宿图，默认是{0,0,1,1}
+常被用来做图片拼合，设置contentsRect去掉不想显示的部分
+## contensCenter
