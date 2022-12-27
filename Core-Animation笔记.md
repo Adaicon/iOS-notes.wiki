@@ -32,3 +32,8 @@ contentsScale属性定义了寄宿图的像素尺寸和视图大小的比例，�
 设置显示图层框显示多大一个寄宿图，默认是{0,0,1,1}
 常被用来做图片拼合，设置contentsRect去掉不想显示的部分
 ## contensCenter
+它是一个CGRect,定义了一个固定的边框（红色线框起来的方形部分）和一个在图层上的可拉伸区域（拉伸保证黄色部分大小不变，其他部分可拉伸），需设置contentGravity才有效果。
+![](https://github.com/Adaicon/iOS-notes/blob/develop/contencenter.png)
+
+## custom drawing
+除了设置一个寄宿图，还可以直接用Core Graphics直接绘制寄宿图，通过继承UIView并实现-drawRect：方法自定义绘制，这个方法没有默认的实现，因为对UIView来说寄宿图不是必须的，而且它会造成CPU资源和内存的浪费。当视图在屏幕上出现的时候、开发者调用了setNeedDisplay方法重新绘制、影响到表现效果的属性值被更改时（如bounds），一些视图类型会被冲毁，drawRect:方法会被调用。
