@@ -74,6 +74,14 @@ CADisplayLink是Core Animation提供的定时器，总是在屏幕完成一次�
 * NSRunLoopCommonModes - 高优先级
 * UITrackingRunLoopMode - 用于UIScrollView和别的控件的动画
 
+如果使用NSRunLoopCommonModes的话，动画若在一个高帧率的情况下运行，一些别的类似于定时器的任务护着类似于滑动的其他iOS动画会暂停，直到动画结束。可以对CADisplayLink指定多个run loop模式，可以同时加入NSDefaultRunLoopMode和UITrackingRunLoopMode来保证它不会被滑动打断，也不会被其他UIKit控件动画影响性能，像这样：
+```
+self.timer = [CADisplayLink displayLinkWithTarget:self selector:@selector(step:)];
+[self.timer addToRunLoop:[NSRunLoop mainRunLoop] forMode:NSDefaultRunLoopMode];
+[self.timer addToRunLoop:[NSRunLoop mainRunLoop] forMode:UITrackingRunLoopMode];
+```
+## 物理模拟
+
 # 12、性能调优
 # 13、高效绘图
 # 14、图像IO
