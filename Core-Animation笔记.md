@@ -49,7 +49,7 @@ contentsScale属性定义了寄宿图的像素尺寸和视图大小的比例，�
 # 11、基于定时器的动画
 ## 定时帧
 iOS按照每秒60次刷新屏幕，然后CAAnimation计算出需要展示的新的帧，每次屏幕更新的时候同步绘制上去。除了通过自定义缓冲函数，CAKeyFrameAnimation的实例根据需要展示的帧的数组来绘制，所有的Core Animation实际上都是按照一定的序列来显示这些帧，但其实我们自己也可以做到这些。
-## NSTimer
+### NSTimer
 如果我们用NSTimer做定时动画，频率调整成每秒更新60次的话，对于一些简单的动画确实可以达到目的，但如果想一次性在屏幕上对很多东西做动画，NSTimer并不是最佳方案，因为它会有延迟：iOS上的每个线程都管理了一个NSRunloop，字面上看就是通过一个循环来完成一些任务列表。但是对主线程，这些任务包含如下几项：
 * 处理触摸事件
 * 发送和接受网络数据包
@@ -61,8 +61,18 @@ iOS按照每秒60次刷新屏幕，然后CAAnimation计算出需要展示的新�
 * 我们可以用CADisplayLink让更新频率严格控制在每次屏幕刷新之后。
 * 基于真实帧的持续时间而不是假设的更新频率来做动画。
 * 调整动画计时器的run loop模式，这样就不会被别的事件干扰。
+### CADisplayLink
+CADisplayLink是Core Animation提供的定时器，总是在屏幕完成一次更新前启动。当然，它也不可能保证每一帧都按计划执行也会丢帧，但相比于NSTimer，CADisplayLink丢失了帧则会直接忽略它们，NSTimer则有机会开启执行。
 
-## CADisplayLink
+### 计算帧持续的时间
+在每帧开始刷新的时候用CACurrentMediaTime()记录当前时间，然后和上一帧记录的时间比较。通过比较这些时间，就可以得到真实的每帧持续的时间。
+
+### RunLoop 模式
+当创建CADisplayLink的时候，需要指定一个run loop和run loop mode，run loop 我们使用主线程的run loop,因为任何用户界面的更新都需要在主线程执行，至于mode 的选择，每个添加到run loop的任务都有一个指定了优先级的模式，为了保证用户界面保持平滑，iOS提供和用户界面相关任务一样的优先级，当UI很活跃的时候会暂停一些别的任务。
+例如当UIScrollView滑动的时候，重绘滚动视图的内容比别的任务优先级更高，所以标准的NSTimer和网络请求就不会启动，一些常见的run loop模式如下：
+* NSDefaultRunLoopMode - 标准优先级
+* NSRunLoopCommonModes - 高优先级
+* UITrackingRunLoopMode - 用于UIScrollView和别的控件的动画
 
 # 12、性能调优
 # 13、高效绘图
