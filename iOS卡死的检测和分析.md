@@ -47,7 +47,16 @@ watchdog 崩溃日志像这样：
 1. 微信[Matrix](https://cloud.tencent.com/developer/article/1427933)
 2. 美团移动端性能监控方案[Hertz](https://tech.meituan.com/2016/12/19/hertz.html)
 3. 微信读书[Bugly](https://github.com/aozhimin/iOS-Monitor-Platform)
-4. 字节 [slardar](https://www.infoq.cn/article/vib28kwpz5mszplfeycp)
+4. 字节(https://www.infoq.cn/article/vib28kwpz5mszplfeycp)
 
 
 ## 卡死case分析
+### 主线程死锁
+
+### 抢锁
+优先级反转
+
+主线程I/O密集
+
+
+
