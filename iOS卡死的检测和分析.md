@@ -44,10 +44,10 @@ watchdog 崩溃日志像这样：
 * 堆栈上报的频率、规则，如何在问题跟进和节省流量之间平衡
 
 ### 业界解决方案：
-1. 微信Matrix
-2. 美团移动端性能监控方案Hertz
+1. 微信[Matrix](https://cloud.tencent.com/developer/article/1427933)
+2. 美团移动端性能监控方案[Hertz](https://tech.meituan.com/2016/12/19/hertz.html)
 3. 微信读书[Bugly](https://github.com/aozhimin/iOS-Monitor-Platform)
-4. 字节slardar 
+4. 字节 [slardar](https://www.infoq.cn/article/vib28kwpz5mszplfeycp)
 
 
-三、卡死堆栈分析
+## 卡死case分析
