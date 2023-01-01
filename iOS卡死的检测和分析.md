@@ -28,11 +28,10 @@ watchdog 崩溃日志像这样：
 
 这两种方案中，第二种是主流的监测方案，引用：[如何利用 RunLoop 原理去监控卡顿？](https://time.geekbang.org/column/article/89494?utm_campaign=guanwang&utm_source=baidu-ad&utm_medium=ppzq-pc&utm_content=title&utm_term=baidu-ad-ppzq-title)：FPS是每秒显示的帧数，如果按照动画片来说，动画片的 FPS 就是 24，是达不到 60 满帧的。也就是说，对于动画片来说，24 帧时虽然没有 60 帧时流畅，但也已经是连贯的了，所以并不能说 24 帧时就算是卡住了。
 
-不过，即使使用第二种方案，也存在一些问题：
+不过，即使 使用第二种方案，也存在一些问题如：
 * 以什么规则来判断主线程发生的是卡顿
 * 监测的子线程要以什么频率检测，如果处理不好，会带来明显的性能损耗
 * 堆栈上报的频率、规则，如何在问题跟进和节省流量之间平衡
-
 
 业界解决方案：
 1. 微信Matrix
