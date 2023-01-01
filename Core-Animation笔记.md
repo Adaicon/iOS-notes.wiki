@@ -83,6 +83,9 @@ self.timer = [CADisplayLink displayLinkWithTarget:self selector:@selector(step:)
 ## 物理模拟
 
 # 12、性能调优
+解决动画运行慢的问题
+
+CPU VS GPU
 # 13、高效绘图
 # 14、图像IO
 # 15、图层性能
