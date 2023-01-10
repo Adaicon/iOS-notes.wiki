@@ -78,11 +78,11 @@ A()
 [更多锁](https://github.com/pro648/tips/tree/master/sources)
 
 递归锁（Recursive Lock）也称为可重入互斥锁（reentrant mutex），是互斥锁的一种，同一线程对其多次加锁不会产生死锁。递归锁会使用引用计数机制，以便可以从同一线程多次加锁、解锁，当加锁、解锁次数相等时，锁才可以被其他线程获取。
-互斥锁：NSLock(mutex type为PTHREAD_MUTEX_NORMAL 的pthread_mutex_t，不可重入，也有的文章说它不检查死锁是一个意思)
-递归锁：NSRecursiveLock（mutex type为PTHREAD_MUTEX_RECURSIVE 的pthread_mutex_t,可重入）
-读写锁：pthread_rwlock_t（读操作可并发重入，写操作是互斥的）
-信号量锁：dispatch_semaphore（0）（不可重入）
-@synchronized（objc_sync_enter）：（可重入）
+1. 互斥锁：NSLock(mutex type为PTHREAD_MUTEX_NORMAL 的pthread_mutex_t，不可重入，也有的文章说它不检查死锁是一个意思)
+2. 递归锁：NSRecursiveLock（mutex type为PTHREAD_MUTEX_RECURSIVE 的pthread_mutex_t,可重入）
+3. 读写锁：pthread_rwlock_t（读操作可并发重入，写操作是互斥的）
+4. 信号量锁：dispatch_semaphore（0）（不可重入）
+5. @synchronized（objc_sync_enter）：（可重入）
 
 用NSLock举例
 ```
