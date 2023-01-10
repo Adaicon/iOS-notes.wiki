@@ -52,15 +52,38 @@ watchdog 崩溃日志像这样：
 
 ## 卡死case分析
 ### 死循环
-
+这种问题反而是比较常发生的，有自己call自己的，还有互相调对方的。
+```
+// 自己调自己
+    func startPrint(_ i: Int) {
+        print("this is \(i), thread is \(Thread.current)")
+        startPrint(i + 1)
+    }
+```
+```
+// 互相调用
+func A() {
+   B()
+}
+func B() {
+    A()
+}
+A()
+```
 ### 线程过多
 
 ### 主线程死锁
+同一线程重复获取不可重入锁
+
+
+
 
 ### 抢锁
 优先级反转
 
 ### 主线程I/O密集
+主线程进行文件I/O：主线程上出现了FileManager
+主线程读写sqlite：主线程出现了FMDB、Sqlite、WCDB
 
 
 
