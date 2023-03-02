@@ -106,6 +106,26 @@ dispatch_after
 
   });
 ```
+### dispatch_group 队列组
+```
+dispatch_group_create
+
+dispatch_group_async
+
+dispatch_group_notify
+
+dispatch_group_wait
+
+dispatch_group_enter
+
+dispatch_group_leave
+```
+
+
+
+
+
+
 ### dispatch_semaphore
 可以控制并发数量，创建的时候可以设置最大允许的并发线程数量
 dispatch_semaphore_t  semaphore = dispatch_semephore_create(value);
