@@ -44,8 +44,8 @@ NSLog(@"4");
 但是放到非主队列的串行队列就不会死锁。
 
 ## GCD的高级api：
-### dispatch_barrier_sync & dispatch_barrier_async
-Barrier   翻译为栅栏，所谓栅栏可以说是挡板，比如任务A、B、C并发执行的时候，如果需要AB先并发执行完，再执行C, 就用栅栏把AB和C 遮挡住。
+### 1、dispatch_barrier_sync & dispatch_barrier_async
+Barrier翻译为栅栏，所谓栅栏可以说是挡板，比如任务A、B、C并发执行的时候，如果需要AB先并发执行完，再执行C, 就用栅栏把AB和C 遮挡住。
 ```
 - (void)barrier {
     dispatch_queue_t queue = dispatch_queue_create("QueueName", DISPATCH_QUEUE_CONCURRENT);
@@ -75,7 +75,8 @@ Barrier   翻译为栅栏，所谓栅栏可以说是挡板，比如任务A、B�
 
 项目中的应用：处理缓存操作时，写缓存都是dispatch_async 到一个自定义的串行队列中，而清除缓存时是使用dispatch_barrier_async 将删除缓存数据放到该串行队列中，这样保证所有的写操作都写完后再清除，这样就不会发生执行完删除缓存后还会再写。
 https://juejin.cn/post/6844903647315230733
-dispatch_barrier_async 只能针对一个队列中的任务做barrier，而且这个队列应该是自己通过dispatch_queue_create函数创建的。如果你传的是全局并发队列，这个函数等同于dispatch_async。
+
+注意：dispatch_barrier_async 只能针对一个队列中的任务做barrier，而且这个队列应该是自己通过dispatch_queue_create函数创建的。如果你传的是全局并发队列，这个函数等同于dispatch_async。
 
 ```
   dispatch_queue_t cQueue = dispatch_get_main_queue();//dispatch_queue_create("chuanqing", DISPATCH_QUEUE_SERIAL);
