@@ -108,15 +108,32 @@ dispatch_after
 ```
 ### dispatch_group 队列组
 ```
-dispatch_group_create
+dispatch_group_create // create a dispatch group
 
-dispatch_group_async
+dispatch_group_t dispatch_group_create(void); 
+eg: dispatch_group_t group = dispatch_group_create();
 
-dispatch_group_notify
 
-dispatch_group_wait
+dispatch_group_async // add work to the group
 
-dispatch_group_enter
+void dispatch_group_async(dispatch_group_t group, dispatch_queue_t queue, dispatch_block_t block);
+eg: 
+dispatch_group_async(group, dispatch_get_main_queue(), ^{
+        for (NSInteger i = 0; i < 2; i++) {
+            NSLog(@"group-02 - %@", [NSThread currentThread]);
+        }
+ });
+dispatch_group_t的group直到block运行完才会被系统释放。
+
+dispatch_group_notify // add a completion handler
+void dispatch_group_notify(dispatch_group_t group, dispatch_queue_t queue, dispatch_block_t block);
+
+dispatch_group_wait // wait for task to finish executing
+intptr_t dispatch_group_wait(dispatch_group_t group, dispatch_time_t timeout);
+
+
+// update the group manually
+dispatch_group_enter 
 
 dispatch_group_leave
 ```
