@@ -121,10 +121,12 @@ dispatch_group_enter
 dispatch_group_leave
 ```
 
+### dispatch_after
 
 
+### dispatch_once
 
-
+### dispatch_apply
 
 ### dispatch_semaphore
 可以控制并发数量，创建的时候可以设置最大允许的并发线程数量
