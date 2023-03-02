@@ -1,0 +1,4 @@
+1、它是苹果基于GCD封装的一个面向对象的多线程管理方案。
+2、NSOperation只是一个接口定义，需要用子类来实现它才能使用。如果不想自定义子类，也可以使用官方的NSInvocationOperation和NSBlockOperation
+3、NSOperation可以同步或异步调用，对NSInvocationOperation或NSBlockOperation直接调用start, 则只会在当前线程同步执行。
+4、如果要利用NSOperation进行多线程任务管理，需要配合NSOperationQueue
