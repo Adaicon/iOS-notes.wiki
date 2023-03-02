@@ -44,8 +44,7 @@ NSLog(@"4");
 但是放到非主队列的串行队列就不会死锁。
 
 ## GCD的高级api：
-dispatch_barrier_sync  
-dispatch_barrier_async
+### dispatch_barrier_sync & dispatch_barrier_async
 Barrier   翻译为栅栏，所谓栅栏可以说是挡板，比如任务A、B、C并发执行的时候，如果需要AB先并发执行完，再执行C, 就用栅栏把AB和C 遮挡住。
 ```
 - (void)barrier {
@@ -107,7 +106,7 @@ dispatch_after
 
   });
 ```
-dispatch_semaphore
+### dispatch_semaphore
 可以控制并发数量，创建的时候可以设置最大允许的并发线程数量
 dispatch_semaphore_t  semaphore = dispatch_semephore_create(value);
 这个value 不可以小于0 ，否则semaphore将被赋值为null
