@@ -4,3 +4,5 @@
 
 
 相比于 View 层直接创建下层依赖的方案，借助 Builder 完成相关组件的创建，并完成其绑定，可以最大程度对外隐藏实现细节，降低使用者门槛，也提高了模块内部的复用率，最大程度将 V 和 VM 解耦。
+
+![](https://github.com/Adaicon/iOS-notes/blob/develop/3d424afe-ec5a-45bb-9e84-3f9869cbef70.svg)
