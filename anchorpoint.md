@@ -40,7 +40,7 @@ CALayer也有类似的属性，分别为frame、bounds、position、anchorPoint:
     
     open var anchorPointZ: CGFloat**
 ```
-好了，前缀有点多，上面的内容只是概括一下anchorpoint的一个位置或角色。有博客中把anchorpoint比如一个图钉，而layer(也可以理解是view)是一张纸，图钉把纸钉在父view上，子view的平移、缩放、旋转都围绕这个图钉进行了。因此，anchorpoint就是view 做变换的支点。如图
+好了，前奏有点多，上面的内容只是概括一下anchorpoint的一个位置或角色。有博客中把anchorpoint比如一个图钉，而layer(也可以理解是view)是一张纸，图钉把纸钉在父view上，子view的平移、缩放、旋转都围绕这个图钉进行了。因此，anchorpoint就是view 做变换的支点。如图
 
 ![](https://github.com/Adaicon/iOS-notes/blob/develop/1925101-2262816d570b00fc.jpg)
 
