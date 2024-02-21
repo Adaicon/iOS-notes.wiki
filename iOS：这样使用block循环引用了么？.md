@@ -27,3 +27,15 @@
     }];
 
 ```
+开始解决循环引用：（普通的就不说了）
+```
+   1、能解决！
+    __weak typeof(self.t) weakSelfT = self.t;
+    weakSelfT.testBlock = ^{
+        __strong typeof(self.t) strongSelfT = weakSelfT;
+        NSLog(@"输出：%@", strongSelfT);
+    };
+
+   2、
+
+```
