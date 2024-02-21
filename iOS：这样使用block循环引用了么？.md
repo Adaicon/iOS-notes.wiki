@@ -22,4 +22,8 @@
     [self.t exectWork:^{
         NSLog(@"输出：%@",self);
     }];
+    [[TestBlock sharedInstance] exectWork:^{
+        [self.view setBackgroundColor:UIColor.blueColor];
+    }];
+
 ```
