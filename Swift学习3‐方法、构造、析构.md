@@ -56,6 +56,38 @@ ovenLight.next()
 ovenLight.next()
 // ovenLight 现在等于 .off
 ```
-# 类型方法
+# 类型方法 
+直接看例子
+```
+struct LevelTracker {
+    static var highestUnlockedLevel = 1
+    var currentLevel = 1
+    
+    static func unlock(_ level: Int) {
+        if level > highestUnlockedLevel { highestUnlockedLevel = level }
+    }
+    
+    static func isUnlocked(_ level: Int) -> Bool {
+        return level <= highestUnlockedLevel
+    }
+    
+    @discardableResult
+    mutating func advance(to level: Int) -> Bool {
+        if LevelTracker.isUnlocked(level) {
+            currentLevel = level
+            return true
+        } else {
+            return false
+        }
+    }
+}
+```
 # 构造
+
+
+
+
+
+
+
 # 析构
