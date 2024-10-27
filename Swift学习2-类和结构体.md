@@ -27,7 +27,7 @@ class VideoMode {
     var resolution = Resolution()
     var interlaced = false
     var frameRate = 0.0
-    var name: String?
+    var name: String? // 自动被赋值为nil
 }
 
 类中可以包含结构体
@@ -45,6 +45,7 @@ let someVideoMode = VideoMode()
 let vga = Resolution(width: 640, height: 480)
 类是没有这样默认的逐一构造器的。
 
+结构体和枚举是值类型，当它被赋值给一个变量、常量、或被传递给一个函数的时候，其值会被拷贝
 类是引用类型，所以需要判断两个常量或变量是否引用同一个类实例可以用：
 ===
 ！==
@@ -58,16 +59,30 @@ if tenEighty === alsoTenEighty {
 
 关键词：存储属性、计算属性、属性观察器、懒加载
 
-属性访问：
+属性访问：可以通过点语法来访问实例的属性
 print("The width of someResolution is \(someResolution.width)")
 print("The width of someVideoMode is \(someVideoMode.resolution.width)")
 someVideoMode.resolution.width = 1280
 
 属性分为存储属性和计算属性，计算属性可以用于类、结构体、枚举，而存储属性只能用于类和结构体
 
-存储属性是存储在类或结构体实例中的变量或常量，可以理解为这个示例的一部分，最常做的就是标记位，简单地给它赋值、读取它的值
-延时加载存储属性： 就是常说的懒加载，作用就是在调用属性的时候才会去初始化这个属性，常用在耗时的属性上，比如UIView 的初始化
-计算属性是在每次调用的时候重新计算值的属性，它通常会有setter 和 getter 方法，
+常量结构体实例的存储属性无法被再修改
+```
+struct FixedLengthRange {
+    var firstValue: Int
+    let length: Int
+}
+let rangeOfFourItems = FixedLengthRange(firstValue: 0, length: 4)
+// 该区间表示整数 0，1，2，3
+rangeOfFourItems.firstValue = 6
+// 尽管 firstValue 是个可变属性，但这里还是会报错
+// 属于引用类型的类则不一样。把一个引用类型的实例赋给一个常量后，依然可以修改该实例的可变属性。
+
+```
+
+* 存储属性是存储在类或结构体实例中的变量或常量，可以理解为这个示例的一部分，最常做的就是标记位，简单地给它赋值、读取它的值
+* 延时加载存储属性： 就是常说的懒加载，作用就是在调用属性的时候才会去初始化这个属性，常用在耗时的属性上，比如UIView 的初始化;或者当属性的值依赖外部因素只有在构造结束后才能知道的时候需要用懒加载属性。注意：如果一个被标记为 lazy 的属性在没有初始化时就同时被多个线程访问，则无法保证该属性只会被初始化一次。
+* 计算属性是在每次调用的时候重新计算值的属性，它通常会有setter 和 getter 方法，
 ```
 var center: Point {
         get {
@@ -96,7 +111,7 @@ var center: Point {
 ```
 只读计算属性： 就是只有getter 方法的计算属性
 
-属性观察器： 每次设置属性的值的时候都会调用两个方法： willSet 和 didSet ， 分别在设置前和设置后调用，这为我们在设置前和设置后的两个时机提供了入口做一些事情。
+属性观察器： 每次设置属性的值的时候都会调用两个方法： willSet 和 didSet ，即使新值和旧值相同也不例外， 分别在设置前和设置后调用，这为我们在设置前和设置后的两个时机提供了入口做一些事情。你可以在以下位置添加属性观察器：自定义的存储属性、继承的存储属性、继承的计算属性
 ```
 var totalSteps: Int = 0 {
         willSet(newTotalSteps) {
@@ -111,6 +126,73 @@ var totalSteps: Int = 0 {
 
 ```
 属性包装器：
+* 记不住，只能用例子描述：当你的属性需要线程安全检查或需要在数据库中存储它们的基本数据，必须给每个属性添加同样的逻辑代码。使用属性包装器时，只需在定义属性包装时编写一次管理代码，然后应用到多个属性上来进行复用。
+* 核心在于属性的set和get方式交给了另一个结构来接管，是对set\get方法的封装，不同的属性可以抽象出相似的set/get 
+* 如何使用：1、必须使用属性@propertyWrapper进行定义 2、必须具有wrappedValue属性
+```
+@propertyWrapper
+struct NumberWrapper {
+   var wrappedValue: Int
+   get {
+      wrapperdValue + 1 // 所有属性每读一次就增大1
+   }
+}
+struct Number {
+   @NumberWrapper var number1: Int;
+   @NumberWrapper var number2: Int;
+}
+```
+如何访问属性包装器：
+```
+@propertyWrapper
+struct Wrapper<T> {
+   var wrappedValue: T
+   func foo() {print('Foo')}
+}
 
+struct HasWrapper {
+  @Wrapper var x = 0
+  func foo() { _x.foo() } // 这里的_x是包装器的实例，可以调用foo(),但从HasWrapper外部调用就会产生编译错误
+}
 
+let a = HasWrapper()
+a._x.foo() // X _x默认具有private访问级别，可以用projectedValue 解决
 
+@propertyWrapper
+struct Wrapper<T> {
+  var wrappedValue: T
+  var projectedValue: Wrapper<T> { return self }
+  func foo() { print('Foo') }
+}
+let a = HasWrapper()
+a.$x.foo() // prints 'Foo'
+
+```
+类型属性
+* 和实例属性不同，类型属性是所有实例共享的唯一一份数据，可以是常量也可以是变量
+* 存储类型必须制定默认值，因为类型本身没有构造器，不能在初始化时使用构造器赋值
+* 无需lazy也是懒加载的属性，即使被多个线程同时访问，系统也会保证只会对其进行一次初始化
+```
+struct SomeStructure {
+    static var storedTypeProperty = "Some value."
+    static var computedTypeProperty: Int {
+        return 1
+    }
+}
+enum SomeEnumeration {
+    static var storedTypeProperty = "Some value."
+    static var computedTypeProperty: Int {
+        return 6
+    }
+}
+class SomeClass {
+    static var storedTypeProperty = "Some value."
+    static var computedTypeProperty: Int {
+        return 27
+    }
+    class var overrideableComputedTypeProperty: Int { // 用class 代替static,可支持子类对父类的重写
+        return 107
+    }
+}
+print(SomeClass.computedTypeProperty)
+```
