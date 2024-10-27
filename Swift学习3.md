@@ -1,1 +1,0 @@
-[The Swift Program](https://numbbbbb.gitbooks.io/-the-swift-programming-language-/content/chapter3/09_Summary_of_the_Grammar.html)
