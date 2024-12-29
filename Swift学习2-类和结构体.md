@@ -8,7 +8,7 @@ Swift的类和结构体都可以定义属性和方法，而且不需要像OC 那
 
 那么在类和结构体之间做选择，就是看如果需要用到以上几点的话用类，否则还是用结构体节省资源。
 
-1、定义
+## 1、定义
 ```
 命名类名和结构体名首字母大写，和属性的首字母小写区分。
 struct SomeStructure {
@@ -32,7 +32,7 @@ class VideoMode {
 
 类中可以包含结构体
 ```
-2、实例
+## 2、实例
 
 关键词：构造器、默认值
 
@@ -55,7 +55,7 @@ if tenEighty === alsoTenEighty {
 }
 ```
 
-3、属性
+## 3、属性
 
 关键词：存储属性、计算属性、属性观察器、懒加载
 
@@ -199,3 +199,86 @@ class SomeClass {
 }
 print(SomeClass.computedTypeProperty)
 ```
+## 4、继承
+在 Swift 中，继承是区分「类」与其它类型的一个基本特征。
+
+1. 语法：
+```
+父类：
+class Vehicle {
+    var currentSpeed = 0.0
+    var description: String {
+        return "traveling at \(currentSpeed) miles per hour"
+    }
+    func makeNoise() {
+        // 什么也不做——因为车辆不一定会有噪音
+    }
+}
+
+子类：冒号后面指明了自己的超类
+class Bicycle: Vehicle {
+    var hasBasket = false
+}
+
+Bicycle 拥有了父类的所有属性
+```
+
+2. 重写: 关键词override
+其他的不多介绍，这里介绍下属性的重写和下标的重写
+```
+属性重写：重写getter 和setter
+如果你在重写属性中提供了 setter，那么你也一定要提供 getter。如果你不想在重写版本中的 getter 里修改继承来的属性值，你可以直接通过 super.someProperty 来返回继承来的值
+属性重写：重写属性观察器
+不可以同时重写setter方法和属性观察器
+class AutomaticCar: Car {
+    override var currentSpeed: Double {
+        didSet {
+            gear = Int(currentSpeed / 10.0) + 1
+        }
+    }
+}
+let automatic = AutomaticCar()
+automatic.currentSpeed = 35.0
+print("AutomaticCar: \(automatic.description)")
+// 打印“AutomaticCar: traveling at 35.0 miles per hour in gear 4”
+
+```
+
+```
+下标重写
+class SpecialContainer: Container {
+    override subscript(index: Int) -> Int {
+        get {
+            return super[index]
+        }
+        set {
+            super[index] = newValue * 2
+        }
+    }
+}
+class SpecialContainer: Container {
+    override subscript(index: Int) -> Int {
+        get {
+            return super[index]
+        }
+        set {
+            super[index] = newValue * 2
+        }
+    }
+}
+```
+
+
+3. 防止重写: 关键词final
+```
+只要加上final 都不能重写
+final var
+final func
+final class func
+final suscript
+```
+
+
+
+
+
