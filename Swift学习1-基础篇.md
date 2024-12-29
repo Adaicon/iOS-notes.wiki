@@ -1,4 +1,4 @@
-
+https://swift.bootcss.com/02_language_guide/08_Enumerations
 下面是一段OC的代码，如果要用Swift实现它，需要学习一些基础语法
 ```
  NSUInteger wordSum = 0;
