@@ -41,7 +41,7 @@ class VideoMode {
 let someResolution = Resolution()
 let someVideoMode = VideoMode()
 
-对于这个结构体，又一个自动生成的成员逐一构造器：
+对于这个结构体，有一个自动生成的成员逐一构造器：
 let vga = Resolution(width: 640, height: 480)
 类是没有这样默认的逐一构造器的。
 
@@ -60,9 +60,12 @@ if tenEighty === alsoTenEighty {
 关键词：存储属性、计算属性、属性观察器、懒加载
 
 属性访问：可以通过点语法来访问实例的属性
+
+```
 print("The width of someResolution is \(someResolution.width)")
 print("The width of someVideoMode is \(someVideoMode.resolution.width)")
 someVideoMode.resolution.width = 1280
+```
 
 属性分为存储属性和计算属性，计算属性可以用于类、结构体、枚举，而存储属性只能用于类和结构体
 
