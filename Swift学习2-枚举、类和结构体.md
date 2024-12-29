@@ -52,8 +52,93 @@ for beverage in Beverage.allCases {
 
 关联值
 
+给枚举关联一些相关信息，由元组组成
+```
+enum Shape {
+    case circle(radius: Double)
+    case rectangle(width: Double, height: Double)
+    case square(sideLength: Double)
+}
+```
+```
+let myCircle = Shape.circle(radius: 5.0)
+let myRectangle = Shape.rectangle(width: 4.0, height: 6.0)
 
+switch myCircle {
+case let.circle(radius):
+    let area = Double.pi * radius * radius
+    print("The area of the circle is \(area).")
+case let.rectangle(width, height):
+    let area = width * height
+    print("The area of the rectangle is \(area).")
+case let.square(sideLength):
+    let area = sideLength * sideLength
+    print("The area of the square is \(area).")
+}
+```
+原始值
+```
+enum Suit: Int {
+    case clubs = 1
+    case diamonds
+    case hearts
+    case spades
+}
+在这个例子中，diamonds、hearts和spades会自动递增，分别为 2、3、4。可以通过rawValue属性访问原始值：
+let mySuit = Suit.hearts
+print(mySuit.rawValue) // 输出 3
 
+if let newSuit = Suit(rawValue: 2) {
+    print(newSuit) // 输出.diamonds
+}
+```
+
+递归枚举：关键字 indrect
+递归枚举是指枚举成员可以包含自身实例的枚举。Swift 提供了indirect关键字来支持递归枚举。例如，定义一个表示算术表达式的枚举：
+```
+indirect enum ArithmeticExpression {
+    case number(Int)
+    case addition(ArithmeticExpression, ArithmeticExpression)
+    case multiplication(ArithmeticExpression, ArithmeticExpression)
+}
+```
+```
+let five = ArithmeticExpression.number(5)
+let four = ArithmeticExpression.number(4)
+let sum = ArithmeticExpression.addition(five, four)
+let product = ArithmeticExpression.multiplication(sum, ArithmeticExpression.number(2))
+
+func evaluate(_ expression: ArithmeticExpression) -> Int {
+    switch expression {
+    case let.number(value):
+        return value
+    case let.addition(left, right):
+        return evaluate(left) + evaluate(right)
+    case let.multiplication(left, right):
+        return evaluate(left) * evaluate(right)
+    }
+}
+
+print(evaluate(product)) // 输出 18
+```
+
+枚举扩展
+可以对枚举进行扩展，添加新的功能。例如，为前面的Weekday枚举添加一个方法，用于判断是否是工作日：
+```
+extension Weekday {
+    var isWeekday: Bool {
+        switch self {
+        case.saturday,.sunday:
+            return false
+        default:
+            return true
+        }
+    }
+}
+
+let isWorkday = today.isWeekday
+print(isWorkday) 
+```
 
 
 # 类和结构体
