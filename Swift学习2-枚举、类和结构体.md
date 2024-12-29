@@ -1,3 +1,62 @@
+# 枚举
+定义
+```
+CompassPoint 中north，south，east 和 west 不会被隐式地赋值为 0，1，2 和 3。
+enum CompassPoint {
+    case north
+    case south
+    case east
+    case west
+}
+var directionToHead = CompassPoint.west
+directionToHead = .east
+
+
+enum Planet {
+    case mercury, venus, earth, mars, jupiter, saturn, uranus, neptune
+}
+```
+用switch 匹配枚举值
+```
+不需要break，不会穿透
+directionToHead = .south
+switch directionToHead {
+case .north:
+    print("Lots of planets have a north")
+case .south:
+    print("Watch out for penguins")
+case .east:
+    print("Where the sun rises")
+case .west:
+    print("Where the skies are blue")
+}
+// 打印“Watch out for penguins”
+```
+枚举值的遍历
+```
+令枚举遵循 CaseIterable 协议。Swift 会生成一个 allCases 属性，用于表示一个包含枚举所有成员的集合
+enum Beverage: CaseIterable {
+    case coffee, tea, juice
+}
+let numberOfChoices = Beverage.allCases.count
+print("\(numberOfChoices) beverages available")
+// 打印“3 beverages available”
+
+for beverage in Beverage.allCases {
+    print(beverage)
+}
+// coffee
+// tea
+// juice
+```
+
+关联值
+
+
+
+
+
+# 类和结构体
 Swift的类和结构体都可以定义属性和方法，而且不需要像OC 那样自己创建一个.h 文件来定义对外的接口，它只有一个单一的文件，直接定义类和结构体就会自动生成外部接口。
 类比结构体多的附加功能：
 * 类允许继承
